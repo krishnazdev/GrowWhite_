@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GrowWhite Agency – Web, App & SEO Experts</title>
+  <meta name="description" content="Professional website, app development, SEO and tech solutions for business growth." />
+  <style>
+    :root {
+      --green: #22c55e;
+      --black: #000;
+      --gray-dark: #1f2937;
+      --gray-text: #5a6779;
+      --accent: #10b981;
+      --gray-bg: #f9fafb;
+      --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--gray-dark);
+      background: #fff;
+      line-height: 1.6;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    h1,h2,h3 { margin-top: 0; font-weight: 700; }
+    .container {
+      max-width: 1060px; padding: 0 1rem; margin: 0 auto;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    input, textarea {
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    /* Header */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: #fff; border-bottom: 1px solid #ececec; z-index: 1000;
+    }
+    .nav-container {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .logo {
+      font-size: 2.1em;
+      font-weight: 600;
+      letter-spacing: -1px;
+      font-family: var(--font-sans), sans-serif;
+    }
+    .logo .grow { color: var(--green); }
+    .logo .white { color: var(--black); }
+    nav { display: flex; gap: 2em; }
+    .nav-link {
+      color: var(--gray-dark); font-weight: 500; font-size: 1.08em;
+      position: relative; transition: color .2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+      content: ""; display: block; margin: 2px auto 0; width: 18px; height: 3px;
+      background: var(--green); border-radius: 2px;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--green);}
+    .menu-btn { display: none; background: none; border: none; font-size: 2em; color: var(--green);}
+    /* Hero section */
+    .hero {
+      padding-top: 110px; padding-bottom: 70px; background: var(--gray-bg); text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.3em; margin-bottom: 0.3em;
+      font-weight: 700;
+    }
+    .hero h1 .grow { color: var(--green);}
+    .hero h1 .white { color: var(--black);}
+    .hero-desc {
+      color: var(--gray-text); font-size: 1.15em; margin-bottom: 1.7em;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-cta {
+      background: var(--green); color: #fff; border: none; border-radius: 2em;
+      font-size: 1.14em; font-weight: 600; padding: 0.75em 2.1em;
+      cursor: pointer; box-shadow: 0 6px 22px -6px #abcdef44; transition: background .2s;
+    }
+    .hero-cta:hover { background: var(--accent);}
+    .metrics {
+      display: flex; justify-content: center; gap: 2.5em; flex-wrap: wrap; margin-top: 2.5em;
+    }
+    .metric { text-align: center;}
+    .metric-n { font-size: 1.77em; color: var(--green); font-weight: 700; }
+    section { padding: 68px 0 0; }
+    .section-title {
+      text-align: center; font-size: 1.7em; margin-bottom: .7em; font-weight: 700;
+    }
+    .section-title .grow { color: var(--green);}
+    .section-title .white { color: var(--black);}
+    .section-desc {
+      color: var(--gray-text); text-align: center; margin-bottom: 2.5em; font-size: 1.06em;
+      max-width: 480px;
+      margin-left: auto; margin-right: auto;
+    }
+    /* About */
+    .about-inner {
+      display: flex; gap: 2em; align-items: center; flex-wrap: wrap; justify-content: center;
+    }
+    .about-text { flex:1; min-width: 260px;}
+    .features-list {
+      display: flex; flex-direction: column; gap: 1.05em; flex: 1; min-width: 230px;
+    }
+    .feat-label { font-weight:600; margin-bottom:.4em; font-size:1.1em;}
+    .feat-box {
+      display: flex; align-items: center; gap: 1em;
+      background: var(--gray-bg); border-radius: 1em; padding: 1em 1.3em;
+      font-weight: 500;
+    }
+    .feat-icon {
+      width: 25px; min-width: 25px; display: inline-block;
+    }
+    /* Services */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap: 2em; max-width: 900px; margin: 0 auto 2em;
+    }
+    .service {
+      background: #fff; border: 1px solid #eee; border-radius: 1em;
+      padding: 1.4em 1.2em; text-align: left; box-shadow: 0 3px 12px -5px #4442;
+      transition: box-shadow .2s, border .2s;
+      min-height: 220px;
+    }
+    .service:hover { border: 1px solid var(--green); box-shadow: 0 6px 22px -8px var(--green); }
+    .service-title { font-size: 1.14em; margin: .4em 0 .3em; color: var(--green);}
+    .service-icon { width: 32px; height: 32px; margin-bottom: .25em; color: var(--accent);}
+    .service-desc { color: var(--gray-text); font-size: 0.99em; word-break: break-word; overflow-wrap: anywhere;}
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(280px, 1fr));
+      gap: 1.3em; max-width: 900px; margin: 0 auto;
+    }
+    .portfolio-card {
+      background: var(--gray-bg); border-radius: 1em;
+      padding: 1em 1em 0.3em; box-shadow: 0 8px 18px -12px var(--green);
+      transition: box-shadow .2s;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .portfolio-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 0.7em;
+      display: block;
+    }
+    .portfolio-card h4 { margin: 0.5em 0 0.2em;}
+    .portfolio-tags { 
+      color: var(--green); 
+      font-size: .95em; 
+      display: flex; 
+      gap: .6em; 
+      flex-wrap: wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+    .portfolio-tags span {
+      background: #e6f4ea;
+      padding: 0.2em 0.6em;
+      border-radius: 0.6em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    /* Contact */
+    .contact-features{
+      display: flex; flex-direction: column; align-items: center; gap: 1.2em; margin-bottom:1.7em;
+    }
+    .contact-form {
+      background: var(--gray-bg); border-radius: 1.1em; padding: 2em 1.1em 1.1em; max-width: 440px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 1.08em; box-shadow: 0 6px 22px -6px #abcdef22;
+    }
+    .contact-form input, .contact-form textarea {
+      padding: .8em; border-radius: 0.6em; border: 1px solid #ccc; font-size: 1em; font-family: inherit; resize: none;
+      word-break: break-word; overflow-wrap: anywhere;
+    }
+    .contact-form button {
+      background: var(--green); color: #fff; border: none; border-radius: 2em;
+      font-size: 1.1em; font-weight: 600; padding: 0.8em 2em; cursor: pointer; transition: background .2s; margin-top: 0.3em;
+    }
+    .contact-form button:hover { background: var(--accent);}
+    /* Footer */
+    footer {
+      color: var(--gray-text); background: #fff; border-top: 1px solid #eee;
+      text-align: center; padding: 2em 0 1em; font-size: 0.98em;
+    }
+    @media (max-width: 800px) {
+      .about-inner { flex-direction: column;}
+    }
+    @media (max-width: 600px) {
+      .nav-container { padding: 0 .5em;}
+      nav { flex-direction: column; background: #fff; position: absolute; top:68px; left:0; width: 100%; display:none; box-shadow: 0 6px 18px -9px #0002;}
+      nav.open { display: flex;}
+      .menu-btn {display: block;}
+      .logo { font-size: 1.5em; }
+      .hero h1 { font-size: 1.08em;}
+      .metrics { flex-direction: column; gap: 1.1em;}
+      .about-text, .features-list { min-width: unset;}
+      .services-grid, .portfolio-grid { grid-template-columns: 1fr;}
+      .nav-link { white-space: normal; text-align: center; padding: .6em 0;}
+      .portfolio-tags {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header/Nav -->
+  <header>
+    <div class="nav-container">
+      <div class="logo"><span class="grow">Grow</span><span class="white">White</span></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+      <nav id="mainNav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>
+        <span class="grow">Grow</span> your business<br>with <span class="white">White</span>-Label Tech
+      </h1>
+      <div class="hero-desc">
+        Professional website, app development & SEO for startups and businesses.<br />
+        Modern digital solutions. Real results.
+      </div>
+      <a href="https://wa.me/918446836890?text=Hi%20GrowWhite%20Team%2C%20I%20want%20to%20get%20started%20with%20your%20agency." target="_blank">
+        <button class="hero-cta">Get Started on WhatsApp</button>
+      </a>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-n">Dozens</div>
+          <div>Trusted Clients</div>
+        </div>
+        <div class="metric">
+          <div class="metric-n">2+</div>
+          <div>Years Experience</div>
+        </div>
+        <div class="metric">
+          <div class="metric-n">20+</div>
+          <div>Projects Delivered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About <span class="grow">Grow</span><span class="white">White</span></h2>
+      <div class="section-desc">
+        Digitally empowering businesses with excellence and innovation.
+      </div>
+      <div class="about-inner">
+        <div class="about-text">
+          <p>
+            GrowWhite transforms ideas into robust digital platforms for ambitious businesses and brands.
+            We deliver premium websites, scalable apps, and growth-focused SEO with a commitment to flawless execution.
+          </p>
+          <p>
+            From discovery to launch – and beyond – our team stands as your trusted tech partner for every stage of business growth.
+          </p>
+        </div>
+        <div class="features-list">
+          <div class="feat-label">Our Key Features:</div>
+          <div class="feat-box">
+            <span class="feat-icon" aria-hidden="true">
+              <!-- Star SVG -->
+              <svg viewBox="0 0 24 24" fill="none" width="25" height="25" stroke="currentColor" stroke-width="2">
+                <path d="M12 18.25l-6.16 3.73 1.63-7-5.47-4.73 7.19-.62L12 2l2.81 6.63 7.19.62-5.47 4.73 1.63 7z" />
+              </svg>
+            </span>
+            Award-Winning Tech Team
+          </div>
+          <div class="feat-box">
+            <span class="feat-icon" aria-hidden="true">
+              <!-- Rocket SVG -->
+              <svg viewBox="0 0 24 24" fill="none" width="25" height="25" stroke="currentColor" stroke-width="2">
+                <path d="M4 20l1.05-4.2a9 9 0 0115.38-8.6C21.47 6.08 22 7.53 22 9s-.53 2.92-1.57 4L4 20z" />
+                <circle cx="9" cy="13" r="1" />
+              </svg>
+            </span>
+            Rapid, Reliable Delivery
+          </div>
+          <div class="feat-box">
+            <span class="feat-icon" aria-hidden="true">
+              <!-- Shield SVG -->
+              <svg viewBox="0 0 24 24" fill="none" width="25" height="25" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </span>
+            24/7 Expert Support
+          </div>
+          <div class="feat-box">
+            <span class="feat-icon" aria-hidden="true">
+              <!-- Chart SVG -->
+              <svg viewBox="0 0 24 24" fill="none" width="25" height="25" stroke="currentColor" stroke-width="2">
+                <path d="M3 17l6-6 4 4 8-8" />
+                <path d="M14 7h7v7" />
+              </svg>
+            </span>
+            Results-Driven & Growth Focused
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Services (unchanged, see previous) -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="section-desc">Strategic solutions to turn vision into value.</div>
+      <div class="services-grid">
+        <div class="service" role="region" aria-label="Web Development">
+          <span class="service-icon" aria-hidden="true">
+            <!-- Monitor/code SVG -->
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <div class="service-title">Web Development</div>
+          <div class="service-desc">High-performance websites and web apps with cutting-edge frameworks and clean, scalable code.</div>
+        </div>
+        <div class="service" role="region" aria-label="App Development">
+          <span class="service-icon" aria-hidden="true">
+            <!-- Smartphone SVG -->
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </span>
+          <div class="service-title">App Development</div>
+          <div class="service-desc">iOS and Android solutions with seamless UX, robust code, and rapid time-to-market.</div>
+        </div>
+        <div class="service" role="region" aria-label="SEO Optimization">
+          <span class="service-icon" aria-hidden="true">
+            <!-- Magnifier/Search SVG -->
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </span>
+          <div class="service-title">SEO Optimization</div>
+          <div class="service-desc">Full-spectrum SEO strategies and technical execution for top results and lasting traffic growth.</div>
+        </div>
+        <div class="service" role="region" aria-label="UI and UX Design">
+          <span class="service-icon" aria-hidden="true">
+            <!-- Palette SVG -->
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="15.5" cy="8.5" r="1.5"/><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="7.5" cy="15" r="1.5"/><circle cx="16.5" cy="15" r="1.5"/></svg>
+          </span>
+          <div class="service-title">UI/UX Design</div>
+          <div class="service-desc">Pixel-perfect, conversion-focused design for web & mobile—every detail considered.</div>
+        </div>
+        <div class="service" role="region" aria-label="Cloud Solutions">
+          <span class="service-icon" aria-hidden="true">
+            <!-- Cloud SVG -->
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 00-3-8.32A6 6 0 104.5 17"/></svg>
+          </span>
+          <div class="service-title">Cloud Solutions</div>
+          <div class="service-desc">Secure, scalable cloud platforms built on AWS, Azure, and Google Cloud infrastructure.</div>
+        </div>
+        <div class="service" role="region" aria-label="Digital Marketing">
+          <span class="service-icon" aria-hidden="true">
+            <!-- Chart/Bar SVG -->
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32" stroke-width="2"><rect x="3" y="12" width="4" height="8"/><rect x="9" y="8" width="4" height="12"/><rect x="15" y="4" width="4" height="16"/></svg>
+          </span>
+          <div class="service-title">Digital Marketing</div>
+          <div class="service-desc">ROI-driven campaigns across social, paid, and organic to expand your brand’s digital reach.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Portfolio (unchanged, with overflow fix) -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Our Portfolio</h2>
+      <div class="section-desc">Selected work for ambitious brands.</div>
+      <div class="portfolio-grid">
+        <div class="portfolio-card" role="region" aria-label="E-Commerce Platform project">
+          <img src="https://placehold.co/400x160/22c55e/fff?text=Ecommerce" alt="E-Commerce Platform" />
+          <h4>E-Commerce Platform</h4>
+          <div class="portfolio-tags" aria-label="Technologies used">
+            <span>React</span> 
+            <span>Node.js</span> 
+            <span>Stripe</span>
+          </div>
+        </div>
+        <div class="portfolio-card" role="region" aria-label="Fitness Tracking App project">
+          <img src="https://placehold.co/400x160/10b981/fff?text=Fitness+App" alt="Fitness Tracking App" />
+          <h4>Fitness Tracking App</h4>
+          <div class="portfolio-tags" aria-label="Technologies used">
+            <span>React Native</span> 
+            <span>Firebase</span>
+          </div>
+        </div>
+        <div class="portfolio-card" role="region" aria-label="SEO Overhaul project">
+          <img src="https://placehold.co/400x160/000/fff?text=SEO+Boost" alt="SEO Overhaul" />
+          <h4>SEO Overhaul</h4>
+          <div class="portfolio-tags" aria-label="Technologies used">
+            <span>SEO</span>
+            <span>Analytics</span>
+          </div>
+        </div>
+        <div class="portfolio-card" role="region" aria-label="Brand Website project">
+          <img src="https://placehold.co/400x160/ffffff/22c55e?text=Business+Website" alt="Brand Website" />
+          <h4>Brand Website</h4>
+          <div class="portfolio-tags" aria-label="Technologies used">
+            <span>Next.js</span>
+            <span>Tailwind</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Contact (updated with mailto, WhatsApp, Instagram) -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let’s Connect</h2>
+      <div class="section-desc">
+        Start your project instantly via <b>WhatsApp DM</b> or reach us on <b>Instagram</b>.<br>
+        Our team replies within one business day!
+      </div>
+      <div class="contact-features">
+        <a href="https://wa.me/918446836890?text=Hi%20GrowWhite%20Team%2C%20I%20am%20interested%20in%20your%20services." target="_blank" style="background:var(--green);color:#fff;font-weight:600;border-radius:2em;padding:.7em 2em;text-decoration:none;font-size:1.13em;box-shadow:0 4px 10px -6px var(--green);">DM us on WhatsApp<br><span style="font-size:.9em;font-weight:400;">+91 84468‑36890</span></a>
+        <a href="https://instagram.com/growwhite.in" target="_blank" style="background:#fff;color:var(--green);border:1.5px solid var(--green);border-radius:2em;padding:.7em 2em;text-decoration:none;font-size:1.05em;display:inline-flex;align-items:center;gap:.4em;">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;"><rect x="2" y="2" width="18" height="18" rx="5"/><circle cx="11" cy="11" r="4"/><circle cx="17" cy="6" r="1"/></svg>
+          @growwhite.in
+        </a>
+      </div>
+      <form class="contact-form" onsubmit="submitFullContact(event)" aria-label="Contact Form">
+        <input type="text" required placeholder="Your Name" name="name" aria-required="true" aria-label="Your Name" />
+        <input type="email" required placeholder="Your Email" name="email" aria-required="true" aria-label="Your Email" />
+        <textarea required rows="4" placeholder="How can we help?" name="message" aria-required="true" aria-label="Your Message"></textarea>
+        <button type="submit">Message on WhatsApp & Email</button>
+        <div id="contactSuccess" role="alert" style="display:none;color:var(--green);margin-top:.7em;">
+          Thank you! Redirecting you to WhatsApp and sending your query by email...
+        </div>
+      </form>
+    </div>
+  </section>
+  <footer>
+    &copy; 2025 GrowWhite Agency. Premium solutions, delivered with <span style="color:var(--green);font-weight:700;">Grow</span><span style="color:var(--black);font-weight:700;">White</span> vision.
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mainNav = document.getElementById('mainNav');
+    menuBtn.onclick = () => mainNav.classList.toggle('open');
+    const navLinks = document.querySelectorAll('.nav-link');
+    function updateActiveNav() {
+      let fromTop = window.scrollY + 70;
+      navLinks.forEach(link => {
+        const section = document.querySelector(link.getAttribute('href'));
+        if (section && section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav);
+
+    // Contact form: sends on WhatsApp AND tries email via mailto
+    function submitFullContact(event) {
+      event.preventDefault();
+      const name = event.target.name.value || '';
+      const email = event.target.email.value || '';
+      const message = event.target.message.value || '';
+      // WhatsApp text
+      const text = encodeURIComponent(
+        `Hi GrowWhite Team,\nI am interested in your services!\nName: ${name}\nEmail: ${email}\nMessage: ${message}`
+      );
+      window.open(`https://wa.me/918446836890?text=${text}`, '_blank');
+      // Email via mailto (user’s email client)
+      const mailSubject = "GrowWhite Agency Website Inquiry";
+      const mailBody = `Name: ${name}%0DEmail: ${email}%0DMessage: ${encodeURIComponent(message)}`;
+      window.open(`mailto:krishnazunj.dev@gmail.com?subject=${mailSubject}&body=${mailBody}`);
+      document.getElementById('contactSuccess').style.display = 'block';
+      event.target.reset();
+    }
+    navLinks.forEach(link => {
+      link.onclick = () => mainNav.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
